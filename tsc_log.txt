@@ -1,0 +1,11 @@
+lib/generation/normalization.ts(50,28): error TS7006: Parameter 's' implicitly has an 'any' type.
+lib/generation/normalization.ts(50,31): error TS7006: Parameter 'i' implicitly has an 'any' type.
+lib/generation/normalization.ts(54,40): error TS7006: Parameter 'section' implicitly has an 'any' type.
+lib/generation/normalization.ts(54,49): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+lib/generation/normalization.ts(62,42): error TS7006: Parameter 'section' implicitly has an 'any' type.
+lib/generation/normalization.ts(70,28): error TS7006: Parameter 's' implicitly has an 'any' type.
+lib/generation/normalization.ts(70,31): error TS7006: Parameter 'i' implicitly has an 'any' type.
+lib/generation/styles.ts(1,10): error TS2305: Module '"@/lib/types"' has no exported member 'StyleType'.
+lib/generation/styles.ts(1,21): error TS2305: Module '"@/lib/types"' has no exported member 'WebsiteType'.
+lib/openai-enhanced.ts(2,10): error TS2305: Module '"./types"' has no exported member 'GenerationRequest'.
+prisma/seed.ts(1,10): error TS2305: Module '"@prisma/client"' has no exported member 'PrismaClient'.

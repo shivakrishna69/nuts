@@ -1,0 +1,2 @@
+lib/openai-enhanced.ts(37,39): error TS2339: Property 'sections' does not exist on type 'GenerationRequest'.
+prisma/seed.ts(1,10): error TS2305: Module '"@prisma/client"' has no exported member 'PrismaClient'.

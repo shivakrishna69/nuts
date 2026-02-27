@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NUTS - Prompt-to-Website + Smart Editor
+
+A premium, Lovable-style web application builder that enables users to generate high-quality websites through natural language prompts and refine them with a smart visual editor.
+
+## Features
+
+- **AI-Powered Generation**: Transform prompts into premium websites instantly
+- **3 Variants Per Generation**: Get multiple design options to choose from
+- **Surgical Refinements**: Make targeted changes without regenerating everything
+- **Smart Editor**: Visual editing with intelligent suggestions
+- **Premium Design System**: Glass effects, gradients, and modern aesthetics
+- **Section Blueprints**: 15+ pre-built premium section templates
+
+## Tech Stack
+
+- **Frontend**: Next.js 14+ (App Router), React 19, TypeScript
+- **Styling**: Tailwind CSS with custom design system
+- **Database**: Prisma + PostgreSQL
+- **Canvas Editor**: Konva.js (lazy-loaded)
+- **Authentication**: NextAuth.js (ready to configure)
+- **Storage**: AWS S3 compatible (optional)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ and npm
+- PostgreSQL database (local or cloud)
+
+### Installation
+
+1. **Clone and install dependencies**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Set up environment variables**:
+Create a `.env` file (copy from `.env.example`):
+```bash
+cp .env.example .env
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `.env` and update the `DATABASE_URL`:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/nuts_db?schema=public"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Initialize the database**:
+```bash
+# Push the schema to your database
+npm run db:push
 
-## Learn More
+# Seed the database with section blueprints
+npm run db:seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Start the development server**:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. **Open your browser**:
+Navigate to [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+nuts/
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes
+│   │   ├── generate/      # Website generation endpoint
+│   │   ├── refine/        # Refinement endpoint
+│   │   └── projects/      # Project CRUD
+│   ├── app/               # Main builder page
+│   ├── nuts/[id]/         # Editor page
+│   └── page.tsx           # Landing page
+├── components/            # React components
+│   ├── ui/               # Reusable UI components
+│   └── builder/          # Builder-specific components
+├── lib/                   # Utilities and core logic
+│   ├── generation/       # Generation engine
+│   ├── patch/            # Patch engine for refinements
+│   ├── types.ts          # TypeScript types
+│   └── utils.ts          # Helper functions
+├── prisma/               # Database schema and seeds
+│   ├── schema.prisma     # Prisma schema
+│   └── seed.ts           # Seed script
+└── public/               # Static assets
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Usage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. Generate a Website
+
+1. Go to `/app` (or click "Launch Builder" from homepage)
+2. Enter a prompt describing your website
+3. Select website type, style, and customize colors
+4. Click "Generate" to create 3 premium variants
+5. Toggle between variants to choose your favorite
+
+### 2. Refine Your Design
+
+1. After generation, enter refinement prompts like:
+   - "Make the hero headline shorter"
+   - "Add a gradient background to the hero"
+   - "Change the pricing section color to blue"
+2. Click "Apply Change" to update only the targeted section
+3. All changes are tracked in history
+
+### 3. Edit in Visual Editor
+
+1. Click "Open in Editor" to launch the full editor
+2. Use the layers panel to navigate sections
+3. Click elements to edit properties
+4. View smart suggestions for each section type
+
+## Database Schema
+
+- **User**: Authentication and user management
+- **Project**: Stores design state, palette, typography, and history
+- **SectionBlueprint**: Template library for sections
+- **Asset**: Uploaded images and media files
+
+## API Endpoints
+
+- `POST /api/generate` - Generate website from prompt
+- `POST /api/refine` - Apply refinement to existing project
+- `GET /api/projects/[id]` - Fetch project
+- `PUT /api/projects/[id]` - Update project
+- `DELETE /api/projects/[id]` - Delete project
+
+## Development Scripts
+
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run db:push      # Push Prisma schema to database
+npm run db:seed      # Seed database with blueprints
+npm run db:studio    # Open Prisma Studio
+```
+
+## Environment Variables
+
+Required:
+- `DATABASE_URL` - PostgreSQL connection string
+- `NEXTAUTH_SECRET` - Secret for NextAuth.js
+- `NEXTAUTH_URL` - Base URL for NextAuth.js
+
+Optional:
+- `AWS_*` - AWS S3 credentials for asset storage
+- `OPENAI_API_KEY` - For enhanced prompt parsing
+- `UPSTASH_*` - For rate limiting
+
+## Current Status
+
+✅ **Completed**:
+- Project setup and configuration
+- Database schema and seed data
+- Premium design system
+- UI component library
+- Main builder interface
+- Generation engine with blueprint matching
+- Patch engine for surgical refinements
+- API routes for generation and refinement
+- Basic editor page structure
+
+🚧 **In Progress**:
+- Enhanced preview rendering
+- Full visual editor with Konva.js
+- Smart suggestions panel
+
+📋 **Planned**:
+- Authentication system
+- Export functionality (PNG/SVG/PDF)
+- Share links
+- Advanced editor features
+- Performance optimizations
+
+## Contributing
+
+This is a demonstration project. Feel free to fork and customize for your needs.
+
+## License
+
+MIT
